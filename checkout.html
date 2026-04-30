@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Casa Sabor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:wght@400;700&family=Work+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Restaurant_3.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">CASA SABOR</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="cart.html" class="cart-link">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Page -->
+    <section class="checkout-page">
+        <h1>Checkout</h1>
+
+        <div class="checkout-container">
+            <!-- Checkout Form -->
+            <div class="checkout-form-section">
+                <form id="checkoutForm" onsubmit="submitOrder(event)">
+                    <!-- Contact Information -->
+                    <div class="form-section">
+                        <h2>Contact Information</h2>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone *</label>
+                                <input type="tel" id="phone" placeholder="(602) 555-1234" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Address -->
+                    <div class="form-section">
+                        <h2>Delivery Address</h2>
+                        <div class="form-group">
+                            <label for="deliveryAddress">Street Address *</label>
+                            <input type="text" id="deliveryAddress" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="deliveryCity">City *</label>
+                                <input type="text" id="deliveryCity" value="Phoenix" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="deliveryState">State *</label>
+                                <input type="text" id="deliveryState" value="AZ" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="deliveryZip">ZIP Code *</label>
+                                <input type="text" id="deliveryZip" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="deliveryInstructions">Delivery Instructions (Optional)</label>
+                            <textarea id="deliveryInstructions" rows="3" placeholder="Apartment number, gate code, special instructions..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Billing Address -->
+                    <div class="form-section">
+                        <h2>Billing Address</h2>
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" id="sameAsDelivery" checked onchange="toggleBillingAddress()">
+                                Same as delivery address
+                            </label>
+                        </div>
+                        <div id="billingAddressFields" style="display: none;">
+                            <div class="form-group">
+                                <label for="billingAddress">Street Address *</label>
+                                <input type="text" id="billingAddress">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="billingCity">City *</label>
+                                    <input type="text" id="billingCity">
+                                </div>
+                                <div class="form-group">
+                                    <label for="billingState">State *</label>
+                                    <input type="text" id="billingState">
+                                </div>
+                                <div class="form-group">
+                                    <label for="billingZip">ZIP Code *</label>
+                                    <input type="text" id="billingZip">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tip -->
+                    <div class="form-section">
+                        <h2>Add a Tip for Your Driver</h2>
+                        <div class="tip-options">
+                            <button type="button" class="tip-btn" onclick="selectTip(10)">10%</button>
+                            <button type="button" class="tip-btn" onclick="selectTip(15)">15%</button>
+                            <button type="button" class="tip-btn active" onclick="selectTip(20)">20%</button>
+                            <button type="button" class="tip-btn" onclick="selectTip('custom')">Custom</button>
+                            <button type="button" class="tip-btn" onclick="selectTip(0)">No Tip</button>
+                        </div>
+                        <div class="form-group" id="customTipField" style="display: none;">
+                            <label for="customTip">Custom Tip Amount ($)</label>
+                            <input type="number" id="customTip" min="0" step="0.01" placeholder="0.00">
+                        </div>
+                        <p class="tip-amount">Tip: <span id="tipAmount">$0.00</span></p>
+                    </div>
+
+                    <!-- Payment Information -->
+                    <div class="form-section">
+                        <h2>Payment Information</h2>
+                        <div class="form-group">
+                            <label for="cardNumber">Card Number *</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cardExpiry">Expiration Date *</label>
+                                <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cardCVV">CVV *</label>
+                                <input type="text" id="cardCVV" placeholder="123" maxlength="4" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="cardName">Name on Card *</label>
+                            <input type="text" id="cardName" required>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="place-order-btn">Place Order</button>
+                </form>
+            </div>
+
+            <!-- Order Summary Sidebar -->
+            <div class="checkout-summary">
+                <h2>Order Summary</h2>
+                <div id="checkoutItems">
+                    <!-- Order items will be dynamically inserted -->
+                </div>
+                
+                <div class="summary-breakdown">
+                    <div class="summary-line">
+                        <span>Subtotal:</span>
+                        <span id="checkoutSubtotal">$0.00</span>
+                    </div>
+                    <div class="summary-line" id="checkoutDiscountLine" style="display: none;">
+                        <span>Discount:</span>
+                        <span id="checkoutDiscount" class="discount-amount">-$0.00</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>Tax (8.6%):</span>
+                        <span id="checkoutTax">$0.00</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>Delivery Fee:</span>
+                        <span id="checkoutDeliveryFee">$6.99</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>Tip:</span>
+                        <span id="checkoutTip">$0.00</span>
+                    </div>
+                    <div class="summary-line total-line">
+                        <span>Total:</span>
+                        <span id="checkoutTotal">$0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Casa Sabor</h4>
+                <p>Modern Mexican cuisine</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <p><a href="index.html">Home</a></p>
+                <p><a href="menu.html">Menu</a></p>
+                <p><a href="cart.html">Cart</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p><a href="tel:+16025551234">(602) 555-1234</a></p>
+                <p>456 Culinary Blvd<br>Phoenix, AZ 85001</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Casa Sabor. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="Restaurant_3.js"></script>
+</body>
+</html>

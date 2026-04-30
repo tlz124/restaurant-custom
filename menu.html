@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Casa Sabor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:wght@400;700&family=Work+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Restaurant_3.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">CASA SABOR</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html" class="active">Menu</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="cart.html" class="cart-link">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Menu Header -->
+    <section class="menu-header">
+        <h1>Our Menu</h1>
+        <p>Add items to your cart and checkout when ready</p>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-page">
+        <!-- Category Filter -->
+        <div class="menu-categories">
+            <button class="category-btn active" data-category="all">All Items</button>
+            <button class="category-btn" data-category="tacos">Tacos</button>
+            <button class="category-btn" data-category="entrees">Entrees</button>
+            <button class="category-btn" data-category="appetizers">Appetizers</button>
+            <button class="category-btn" data-category="drinks">Drinks</button>
+        </div>
+
+        <!-- Menu Grid -->
+        <div class="menu-grid" id="menuGrid">
+            <!-- Tacos -->
+            <div class="menu-item" data-category="tacos" data-id="1" data-name="Rajas Tacos" data-price="16.99">
+                <div class="menu-item-image">
+                    <img src="tacos.jpg" alt="Rajas Tacos">
+                </div>
+                <div class="menu-item-content">
+                    <div class="menu-header">
+                        <h3>Rajas Tacos</h3>
+                        <span class="price">$16.99</span>
+                    </div>
+                    <p>Charred poblano peppers, roasted corn, caramelized onions, and queso fresco on handmade corn tortillas.</p>
+                    <button class="add-to-cart-btn" onclick="addToCart(1)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="tacos" data-id="2" data-name="Grilled Chicken Tostada" data-price="15.99">
+                <div class="menu-item-image">
+                    <img src="tostada.jpg" alt="Chicken Tostada">
+                </div>
+                <div class="menu-item-content">
+                    <div class="menu-header">
+                        <h3>Grilled Chicken Tostada</h3>
+                        <span class="price">$15.99</span>
+                    </div>
+                    <p>Citrus-marinated grilled chicken on crispy tostada shell with mixed greens and chipotle-lime vinaigrette.</p>
+                    <button class="add-to-cart-btn" onclick="addToCart(2)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="tacos" data-id="3" data-name="Casa Sabor Bowl" data-price="17.99">
+                <div class="menu-item-image">
+                    <img src="chips_bowl.jpg" alt="Casa Bowl">
+                </div>
+                <div class="menu-item-content">
+                    <div class="menu-header">
+                        <h3>Casa Sabor Bowl</h3>
+                        <span class="price">$17.99</span>
+                    </div>
+                    <p>Build-your-own bowl with cilantro-lime rice, black beans, grilled vegetables, and guacamole.</p>
+                    <button class="add-to-cart-btn" onclick="addToCart(3)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Entrees -->
+            <div class="menu-item" data-category="entrees" data-id="4" data-name="Carne Asada Premium" data-price="32.99">
+                <div class="menu-item-image">
+                    <img src="meat.jpg" alt="Carne Asada">
+                </div>
+                <div class="menu-item-content">
+                    <div class="menu-header">
+                        <h3>Carne Asada Premium</h3>
+                        <span class="price">$32.99</span>
+                    </div>
+                    <p>12oz grilled ribeye steak with sautéed peppers and onions, cilantro rice, and chimichurri.</p>
+                    <button class="add-to-cart-btn" onclick="addToCart(4)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="entrees" data-id="5" data-name="Chile Relleno Elegante" data-price="22.99">
+                <div class="menu-item-image">
+                    <img src="chips.jpg" alt="Chile Relleno">
+                </div>
+                <div class="menu-item-content">
+                    <div class="menu-header">
+                        <h3>Chile Relleno Elegante</h3>
+                        <span class="price">$22.99</span>
+                    </div>
+                    <p>Roasted poblano pepper stuffed with Mexican cheese blend on cilantro-lime rice.</p>
+                    <button class="add-to-cart-btn" onclick="addToCart(5)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="entrees" data-id="6" data-name="Arroz con Pollo Moderno" data-price="19.99">
+                <div class="menu-item-image">
+                    <img src="chips_dip.jpg" alt="Arroz con Pollo">
+                </div>
+                <div class="menu-item-content">
+                    <div class="menu-header">
+                        <h3>Arroz con Pollo Moderno</h3>
+                        <span class="price">$19.99</span>
+                    </div>
+                    <p>Saffron-infused rice with grilled chicken, salsa verde, and Mexican crema.</p>
+                    <button class="add-to-cart-btn" onclick="addToCart(6)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Appetizers -->
+            <div class="menu-item" data-category="appetizers" data-id="7" data-name="Guacamole en Molcajete" data-price="14.99">
+                <div class="menu-item-image">
+                    <img src="toppings.jpg" alt="Guacamole">
+                </div>
+                <div class="menu-item-content">
+                    <div class="menu-header">
+                        <h3>Guacamole en Molcajete</h3>
+                        <span class="price">$14.99</span>
+                    </div>
+                    <p>Fresh avocados in traditional volcanic stone molcajete with house-made tortilla chips.</p>
+                    <button class="add-to-cart-btn" onclick="addToCart(7)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="appetizers" data-id="8" data-name="Trio de Salsas" data-price="11.99">
+                <div class="menu-item-image">
+                    <img src="chips_dip.jpg" alt="Salsas">
+                </div>
+                <div class="menu-item-content">
+                    <div class="menu-header">
+                        <h3>Trio de Salsas</h3>
+                        <span class="price">$11.99</span>
+                    </div>
+                    <p>House-made tortilla chips with three signature salsas: verde, roja, and habanero.</p>
+                    <button class="add-to-cart-btn" onclick="addToCart(8)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="appetizers" data-id="9" data-name="Queso Fundido al Tequila" data-price="13.99">
+                <div class="menu-item-image">
+                    <img src="chips_bowl.jpg" alt="Queso Fundido">
+                </div>
+                <div class="menu-item-content">
+                    <div class="menu-header">
+                        <h3>Queso Fundido al Tequila</h3>
+                        <span class="price">$13.99</span>
+                    </div>
+                    <p>Melted Oaxaca and Chihuahua cheese with poblanos, chorizo, and añejo tequila.</p>
+                    <button class="add-to-cart-btn" onclick="addToCart(9)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Drinks -->
+            <div class="menu-item" data-category="drinks" data-id="10" data-name="Casa Sabor Margarita" data-price="12.99">
+                <div class="menu-item-image">
+                    <img src="tacos.jpg" alt="Margarita">
+                </div>
+                <div class="menu-item-content">
+                    <div class="menu-header">
+                        <h3>Casa Sabor Margarita</h3>
+                        <span class="price">$12.99</span>
+                    </div>
+                    <p>Premium reposado tequila, fresh lime juice, agave nectar, and Grand Marnier.</p>
+                    <button class="add-to-cart-btn" onclick="addToCart(10)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="drinks" data-id="11" data-name="Aguas Frescas" data-price="4.99">
+                <div class="menu-item-image">
+                    <img src="toppings.jpg" alt="Agua Fresca">
+                </div>
+                <div class="menu-item-content">
+                    <div class="menu-header">
+                        <h3>Aguas Frescas</h3>
+                        <span class="price">$4.99</span>
+                    </div>
+                    <p>Refreshing house-made fruit waters: hibiscus, horchata, tamarind, or seasonal fresh fruit.</p>
+                    <button class="add-to-cart-btn" onclick="addToCart(11)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="drinks" data-id="12" data-name="Oaxaca Old Fashioned" data-price="14.99">
+                <div class="menu-item-image">
+                    <img src="seating.jpg" alt="Cocktail">
+                </div>
+                <div class="menu-item-content">
+                    <div class="menu-header">
+                        <h3>Oaxaca Old Fashioned</h3>
+                        <span class="price">$14.99</span>
+                    </div>
+                    <p>Artisan mezcal, reposado tequila, agave nectar, and Angostura bitters.</p>
+                    <button class="add-to-cart-btn" onclick="addToCart(12)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Cart Button (Mobile) -->
+    <a href="cart.html" class="floating-cart-btn">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-count" id="floatingCartCount">0</span>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Casa Sabor</h4>
+                <p>Modern Mexican cuisine</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <p><a href="index.html">Home</a></p>
+                <p><a href="menu.html">Menu</a></p>
+                <p><a href="cart.html">Cart</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p><a href="tel:+16025551234">(602) 555-1234</a></p>
+                <p>456 Culinary Blvd<br>Phoenix, AZ 85001</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Casa Sabor. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="Restaurant_3.js"></script>
+</body>
+</html>

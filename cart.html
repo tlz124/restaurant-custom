@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Casa Sabor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:wght@400;700&family=Work+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Restaurant_3.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">CASA SABOR</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="cart.html" class="cart-link active">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Page -->
+    <section class="cart-page">
+        <h1>Your Cart</h1>
+
+        <div class="cart-container">
+            <!-- Cart Items -->
+            <div class="cart-items-section">
+                <div id="cartItems">
+                    <!-- Cart items will be dynamically inserted here -->
+                </div>
+                
+                <div id="emptyCart" class="empty-cart" style="display: none;">
+                    <p>Your cart is empty</p>
+                    <a href="menu.html" class="cta-button">Browse Menu</a>
+                </div>
+            </div>
+
+            <!-- Cart Summary -->
+            <div class="cart-summary">
+                <h2>Order Summary</h2>
+                
+                <div class="discount-section">
+                    <label for="discountCode">Discount Code</label>
+                    <div class="discount-input-group">
+                        <input type="text" id="discountCode" placeholder="Enter code">
+                        <button onclick="applyDiscount()" class="apply-btn">Apply</button>
+                    </div>
+                    <p class="discount-message" id="discountMessage"></p>
+                </div>
+
+                <div class="summary-breakdown">
+                    <div class="summary-line">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-line" id="discountLine" style="display: none;">
+                        <span>Discount:</span>
+                        <span id="discount" class="discount-amount">-$0.00</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>Tax (8.6%):</span>
+                        <span id="tax">$0.00</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>Delivery Fee:</span>
+                        <span id="deliveryFee">$6.99</span>
+                    </div>
+                    <div class="summary-line total-line">
+                        <span>Total:</span>
+                        <span id="total">$0.00</span>
+                    </div>
+                </div>
+
+                <div class="delivery-info">
+                    <p class="delivery-note">
+                        <strong>Delivery Fee Info:</strong><br>
+                        Under $40: $6.99<br>
+                        $40-$75: $3.99<br>
+                        Over $75: FREE
+                    </p>
+                </div>
+
+                <button onclick="proceedToCheckout()" class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+                <a href="menu.html" class="continue-shopping">Continue Shopping</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Casa Sabor</h4>
+                <p>Modern Mexican cuisine</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <p><a href="index.html">Home</a></p>
+                <p><a href="menu.html">Menu</a></p>
+                <p><a href="cart.html">Cart</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p><a href="tel:+16025551234">(602) 555-1234</a></p>
+                <p>456 Culinary Blvd<br>Phoenix, AZ 85001</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Casa Sabor. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="Restaurant_3.js"></script>
+</body>
+</html>

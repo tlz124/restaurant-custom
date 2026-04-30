@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa Sabor - Modern Mexican Cuisine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:wght@400;700&family=Work+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Restaurant_3.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">CASA SABOR</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="cart.html" class="cart-link">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <img src="tacos.jpg" alt="Gourmet Mexican Tacos" class="hero-bg">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>CASA SABOR</h1>
+            <p class="tagline">Modern Mexican Cuisine Delivered to Your Door</p>
+            <a href="menu.html" class="cta-button">Order Now</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🚚</div>
+                <h3>Fast Delivery</h3>
+                <p>Hot, fresh food delivered in 45-60 minutes</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌮</div>
+                <h3>Authentic Flavors</h3>
+                <p>Traditional recipes with premium ingredients</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💳</div>
+                <h3>Secure Checkout</h3>
+                <p>Safe, encrypted payment processing</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <div class="about-text">
+                <h2 class="section-title">Our Story</h2>
+                <h3>Where Tradition Meets Innovation</h3>
+                <p>At Casa Sabor, we honor the rich culinary traditions of Mexico while embracing modern techniques and presentation. Each dish is a carefully crafted work of art, blending ancestral recipes with contemporary flair.</p>
+                <p>Order online for delivery or pickup and experience the Casa Sabor difference in the comfort of your home.</p>
+                <a href="menu.html" class="cta-button">Browse Menu</a>
+            </div>
+            <div class="about-image">
+                <img src="seating.jpg" alt="Casa Sabor Restaurant Interior">
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Items Preview -->
+    <section class="popular">
+        <h2 class="section-title">Customer Favorites</h2>
+        <p class="section-subtitle">Our most-loved dishes</p>
+        <div class="popular-grid">
+            <div class="popular-item">
+                <img src="tacos.jpg" alt="Rajas Tacos">
+                <h3>Rajas Tacos</h3>
+                <p class="price">$16.99</p>
+            </div>
+            <div class="popular-item">
+                <img src="meat.jpg" alt="Carne Asada">
+                <h3>Carne Asada Premium</h3>
+                <p class="price">$32.99</p>
+            </div>
+            <div class="popular-item">
+                <img src="toppings.jpg" alt="Guacamole">
+                <h3>Guacamole en Molcajete</h3>
+                <p class="price">$14.99</p>
+            </div>
+        </div>
+        <div class="view-menu-cta">
+            <a href="menu.html" class="cta-button">View Full Menu</a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Visit Us</h2>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="icon">📍</div>
+                <h3>Address</h3>
+                <p>456 Culinary Boulevard<br>Phoenix, AZ 85001</p>
+            </div>
+            <div class="contact-card">
+                <div class="icon">🕒</div>
+                <h3>Hours</h3>
+                <p><strong>Mon-Thu:</strong> 5PM - 10PM<br>
+                <strong>Fri-Sat:</strong> 5PM - 11PM<br>
+                <strong>Sun:</strong> 4PM - 9PM</p>
+            </div>
+            <div class="contact-card">
+                <div class="icon">📞</div>
+                <h3>Contact</h3>
+                <p><a href="tel:+16025551234">(602) 555-1234</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Casa Sabor</h4>
+                <p>Modern Mexican cuisine</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <p><a href="index.html">Home</a></p>
+                <p><a href="menu.html">Menu</a></p>
+                <p><a href="cart.html">Cart</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p><a href="tel:+16025551234">(602) 555-1234</a></p>
+                <p>456 Culinary Blvd<br>Phoenix, AZ 85001</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Casa Sabor. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="Restaurant_3.js"></script>
+</body>
+</html>
